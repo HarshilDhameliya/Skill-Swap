@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkillSwap - Exchange skills with others, learn new things, and grow together. Connect with skilled individuals and share your expertise for free.">
+    <meta name="keywords" content="skill exchange, learn skills, teach skills, skill sharing, community learning">
+    <meta name="author" content="SkillSwap">
+    <meta property="og:title" content="SkillSwap - Exchange Your Skills">
+    <meta property="og:description" content="Connect with skilled individuals, share your expertise, and learn new things without spending money.">
+    <meta property="og:type" content="website">
+    <title>SkillSwap - Exchange Your Skills</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔄</text></svg>">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-spinner"></div>
+        <p>Loading SkillSwap...</p>
+    </div>
+
+    <!-- Auth Page (Login/Register) -->
+    <div class="auth-page" id="authPage">
+        <!-- Animated Background Shapes -->
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+        </div>
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-exchange-alt" style="transform: rotate(90deg);"></i>
+                    </div>
+                    <h1>SkillSwap</h1>
+                    <p>Exchange Skills, Grow Together</p>
+                </div>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="register">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form active" id="loginForm">
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="loginEmail" required placeholder="Enter your email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                            <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large btn-block">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form" id="registerForm">
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="registerName" required placeholder="Enter your full name">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="registerEmail" required placeholder="Enter your email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="registerPassword" required placeholder="Create a password" minlength="6">
+                            <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <small class="form-hint">Minimum 6 characters</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirm Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="registerConfirmPassword" required placeholder="Confirm your password">
+                            <button type="button" class="toggle-password" aria-label="Toggle password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span>I agree to the <a href="#">Terms & Conditions</a></span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large btn-block">
+                        <i class="fas fa-user-plus"></i>
+                        Create Account
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App (Hidden until authenticated) -->
+    <div class="main-app hidden" id="mainApp">
+    <!-- Sidebar Navigation -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-exchange-alt" style="transform: rotate(90deg);"></i>
+                </div>
+                <div class="logo-text">
+                    <h2>SkillSwap</h2>
+                    <span>Exchange Skills, Grow Together</span>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <div class="user-profile" id="userProfile">
+            <div class="user-avatar">
+                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=40&h=40&fit=crop&crop=face" alt="User" id="userAvatar">
+                <div class="avatar-fallback" id="avatarFallback">U</div>
+            </div>
+            <div class="user-info">
+                <h3 id="userName">John Doe</h3>
+                <p id="userEmail">john@example.com</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li><a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a></li>
+                <li><a href="#browse" class="nav-link" data-page="browse">
+                    <i class="fas fa-search"></i>
+                    <span>Browse Skills</span>
+                </a></li>
+                <li><a href="#post" class="nav-link" data-page="post">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Post Skill</span>
+                </a></li>
+                <li><a href="#messages" class="nav-link" data-page="messages">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                    <span class="badge" id="messageBadge" style="display: none;">0</span>
+                </a></li>
+                <li><a href="#community" class="nav-link" data-page="community">
+                    <i class="fas fa-users"></i>
+                    <span>Community</span>
+                </a></li>
+                <li><a href="#profile" class="nav-link" data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a></li>
+                <li><a href="#about" class="nav-link" data-page="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About & Help</span>
+                </a></li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="#settings" class="settings-link" data-page="settings">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+            <a href="#logout" class="logout-link" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content" id="mainContent" tabindex="-1">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="search-bar">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="text" placeholder="Search for skills to learn or share..." id="searchInput" aria-label="Search skills">
+            </div>
+            <div class="top-bar-actions">
+                <button class="btn btn-outline" id="messagesBtn" aria-label="View messages">
+                    <i class="fas fa-comments" aria-hidden="true"></i>
+                    Messages
+                    <span class="badge" id="topMessageBadge" aria-label="0 unread messages" style="display: none;">0</span>
+                </button>
+                <button class="btn btn-primary" id="postSkillBtn" aria-label="Post a new skill">
+                    <i class="fas fa-plus-circle" aria-hidden="true"></i>
+                    Post Skill
+                </button>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div class="page-content" id="pageContent">
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboard" data-page="dashboard">
+                <!-- Stats Section -->
+                <section class="stats-section">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">2,847</h3>
+                                <p class="stat-label">Active Skills</p>
+                                <p class="stat-change">+12%</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">1,234</h3>
+                                <p class="stat-label">Skill Swaps</p>
+                                <p class="stat-change">+8%</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">5,678</h3>
+                                <p class="stat-label">Community Members</p>
+                                <p class="stat-change">+23%</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">94%</h3>
+                                <p class="stat-label">Success Rate</p>
+                                <p class="stat-change">+2%</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Categories Section -->
+                <section class="categories-section">
+                    <h2 class="section-title">Popular Categories</h2>
+                    <div class="categories-grid">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3>Technology</h3>
+                            <p>342 skills</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h3>Design</h3>
+                            <p>256 skills</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-bullhorn"></i>
+                            </div>
+                            <h3>Marketing</h3>
+                            <p>189 skills</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h3>Languages</h3>
+                            <p>167 skills</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <h3>Arts & Crafts</h3>
+                            <p>145 skills</p>
+                        </div>
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h3>Business</h3>
+                            <p>123 skills</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Featured Skills -->
+                <section class="featured-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Featured Skills</h2>
+                        <button class="btn btn-outline" onclick="showPage('browse')">View All</button>
+                    </div>
+                    <div class="skills-grid" id="skillsGrid">
+                        <!-- Skills will be loaded dynamically -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Browse Page -->
+            <div class="page hidden" id="browse" data-page="browse">
+                <div class="page-header">
+                    <h1>Browse Skills</h1>
+                    <p>Discover new skills to learn from our community</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters-section">
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label for="categoryFilter">Category</label>
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="technology">Technology</option>
+                                <option value="design">Design</option>
+                                <option value="languages">Languages</option>
+                                <option value="music">Music</option>
+                                <option value="business">Business</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="levelFilter">Level</label>
+                            <select id="levelFilter">
+                                <option value="all">All Levels</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                                <option value="expert">Expert</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="formatFilter">Format</label>
+                            <select id="formatFilter">
+                                <option value="all">All Formats</option>
+                                <option value="online">Online</option>
+                                <option value="inperson">In-Person</option>
+                                <option value="hybrid">Hybrid</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" id="applyFilters">Apply Filters</button>
+                </div>
+
+                <!-- Skills Grid -->
+                <div class="skills-grid" id="browseSkillsGrid">
+                    <!-- Skills will be loaded dynamically -->
+                </div>
+            </div>
+
+            <!-- Post Skill Page -->
+            <div class="page hidden" id="post" data-page="post">
+                <div class="page-header">
+                    <h1>Post Your Skill</h1>
+                    <p>Share your expertise with our community</p>
+                </div>
+
+                <div class="post-form">
+                    <form id="skillForm">
+                        <div class="form-section">
+                            <h3>Basic Information</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="skillTitle">Skill Title *</label>
+                                    <input type="text" id="skillTitle" required placeholder="e.g., Web Development with React">
+                                </div>
+                                <div class="form-group">
+                                    <label for="skillCategory">Category *</label>
+                                    <select id="skillCategory" required>
+                                        <option value="">Select a category</option>
+                                        <option value="technology">Technology</option>
+                                        <option value="design">Design</option>
+                                        <option value="languages">Languages</option>
+                                        <option value="music">Music</option>
+                                        <option value="business">Business</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="skillDescription">Description *</label>
+                                <textarea id="skillDescription" required rows="4" placeholder="Provide a detailed description of what you'll be teaching..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Course Details</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="skillLevel">Skill Level *</label>
+                                    <select id="skillLevel" required>
+                                        <option value="">Select skill level</option>
+                                        <option value="beginner">Beginner</option>
+                                        <option value="intermediate">Intermediate</option>
+                                        <option value="advanced">Advanced</option>
+                                        <option value="expert">Expert</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="skillDuration">Duration</label>
+                                    <input type="text" id="skillDuration" placeholder="e.g., 8 weeks">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="skillPrerequisites">Prerequisites</label>
+                                <textarea id="skillPrerequisites" rows="3" placeholder="What should students already know before joining?"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Teaching Format</h3>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="format" value="online">
+                                    <span class="checkmark"></span>
+                                    <i class="fas fa-desktop"></i>
+                                    Online
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="format" value="inperson">
+                                    <span class="checkmark"></span>
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    In-Person
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" name="format" value="hybrid">
+                                    <span class="checkmark"></span>
+                                    <i class="fas fa-globe"></i>
+                                    Hybrid
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-plus-circle"></i>
+                                Post Skill
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Messages Page -->
+            <div class="page hidden" id="messages" data-page="messages">
+                <div class="messages-container">
+                    <div class="conversations-list">
+                        <div class="conversation-header">
+                            <h3>Messages</h3>
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search conversations...">
+                            </div>
+                        </div>
+                        <div class="conversations" id="conversationsList">
+                            <!-- Conversations will be loaded dynamically -->
+                        </div>
+                    </div>
+                    <div class="chat-area" id="chatArea">
+                        <div class="chat-header" id="chatHeader">
+                            <div class="chat-user-info">
+                                <div class="user-avatar">
+                                    <div class="avatar-fallback">?</div>
+                                </div>
+                                <div class="user-details">
+                                    <h4>Select a conversation</h4>
+                                    <p>Choose a conversation to start messaging</p>
+                                </div>
+                            </div>
+                            <div class="chat-actions">
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-video"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-ellipsis-v"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Messages will be loaded dynamically -->
+                        </div>
+                        <div class="chat-input">
+                            <div class="input-actions">
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <button class="btn btn-icon">
+                                    <i class="fas fa-smile"></i>
+                                </button>
+                            </div>
+                            <input type="text" placeholder="Type a message..." id="messageInput">
+                            <button class="btn btn-primary" id="sendMessageBtn">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Community Page -->
+            <div class="page hidden" id="community" data-page="community">
+                <div class="page-header">
+                    <h1>Community</h1>
+                    <p>Connect with learners and teachers from around the world</p>
+                </div>
+
+                <div class="community-container">
+                    <!-- Community Stats -->
+                    <div class="community-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">5,678</h3>
+                                <p class="stat-label">Active Members</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">1,234</h3>
+                                <p class="stat-label">Discussions</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">892</h3>
+                                <p class="stat-label">Active Swaps</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-value">4.8</h3>
+                                <p class="stat-label">Average Rating</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Featured Members -->
+                    <section class="community-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Featured Members</h2>
+                            <button class="btn btn-outline">View All</button>
+                        </div>
+                        <div class="members-grid" id="membersGrid">
+                            <!-- Members will be loaded dynamically -->
+                        </div>
+                    </section>
+
+                    <!-- Recent Discussions -->
+                    <section class="community-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Recent Discussions</h2>
+                            <button class="btn btn-outline">Start Discussion</button>
+                        </div>
+                        <div class="discussions-list" id="discussionsList">
+                            <!-- Discussions will be loaded dynamically -->
+                        </div>
+                    </section>
+
+                    <!-- Top Contributors -->
+                    <section class="community-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Top Contributors</h2>
+                            <button class="btn btn-outline">See Leaderboard</button>
+                        </div>
+                        <div class="contributors-list" id="contributorsList">
+                            <!-- Contributors will be loaded dynamically -->
+                        </div>
+                    </section>
+
+                    <!-- Community Activities -->
+                    <section class="community-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Recent Activities</h2>
+                        </div>
+                        <div class="activities-list" id="activitiesList">
+                            <!-- Activities will be loaded dynamically -->
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page hidden" id="profile" data-page="profile">
+                <div class="profile-container">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?w=100&h=100&fit=crop&crop=face" alt="User" id="profileAvatarImg">
+                            <div class="avatar-fallback" id="profileAvatarFallback">J</div>
+                        </div>
+                        <div class="profile-info">
+                            <h1 id="profileName">John Doe</h1>
+                            <p id="profileEmail">john@example.com</p>
+                            <div class="profile-badges">
+                                <span class="badge">Active Learner</span>
+                                <span class="badge">Member since 2024</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-card">
+                            <h3>12</h3>
+                            <p>Skills Shared</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>8</h3>
+                            <p>Skills Learned</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>156</h3>
+                            <p>Total Hours</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>94%</h3>
+                            <p>Success Rate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page hidden" id="settings" data-page="settings">
+                <div class="page-header">
+                    <h1>Settings</h1>
+                    <p>Manage your account preferences and application settings</p>
+                </div>
+
+                <div class="settings-container">
+                    <div class="settings-section">
+                        <h3 class="settings-section-title">
+                            <i class="fas fa-palette"></i>
+                            Appearance
+                        </h3>
+                        <div class="settings-content">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Theme</h4>
+                                    <p>Choose your preferred color theme</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select id="themeSelect" class="setting-select">
+                                        <option value="light">Light</option>
+                                        <option value="dark">Dark</option>
+                                        <option value="auto">Auto (System)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-section-title">
+                            <i class="fas fa-bell"></i>
+                            Notifications
+                        </h3>
+                        <div class="settings-content">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Email Notifications</h4>
+                                    <p>Receive email updates about your activities</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="emailNotifications" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Message Notifications</h4>
+                                    <p>Get notified when you receive new messages</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="messageNotifications" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Skill Updates</h4>
+                                    <p>Notifications about skills you're interested in</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="skillNotifications" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-section-title">
+                            <i class="fas fa-user"></i>
+                            Profile Settings
+                        </h3>
+                        <div class="settings-content">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Profile Visibility</h4>
+                                    <p>Control who can see your profile</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select id="profileVisibility" class="setting-select">
+                                        <option value="public">Public</option>
+                                        <option value="community">Community Only</option>
+                                        <option value="private">Private</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Show Online Status</h4>
+                                    <p>Let others know when you're online</p>
+                                </div>
+                                <div class="setting-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="showOnlineStatus" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3 class="settings-section-title">
+                            <i class="fas fa-cog"></i>
+                            General
+                        </h3>
+                        <div class="settings-content">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Language</h4>
+                                    <p>Select your preferred language</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select id="languageSelect" class="setting-select">
+                                        <option value="en">English</option>
+                                        <option value="es">Spanish</option>
+                                        <option value="fr">French</option>
+                                        <option value="de">German</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Items Per Page</h4>
+                                    <p>Number of items to display per page</p>
+                                </div>
+                                <div class="setting-control">
+                                    <select id="itemsPerPage" class="setting-select">
+                                        <option value="10">10</option>
+                                        <option value="20" selected>20</option>
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-actions">
+                        <button class="btn btn-primary" id="saveSettingsBtn">
+                            <i class="fas fa-save"></i>
+                            Save Settings
+                        </button>
+                        <button class="btn btn-outline" id="resetSettingsBtn">
+                            <i class="fas fa-undo"></i>
+                            Reset to Default
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Page -->
+            <div class="page hidden" id="about" data-page="about">
+                <div class="about-container">
+                    <div class="hero-section">
+                        <h1>About SkillSwap</h1>
+                        <p>We're on a mission to make quality education accessible to everyone through skill sharing and community collaboration.</p>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <h3>Learn Anything</h3>
+                            <p>Access thousands of skills from our community members</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>Share Your Knowledge</h3>
+                            <p>Teach others what you know best</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                            <h3>Skill Matching</h3>
+                            <p>Our smart matching system helps you find the perfect learning partners</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3>Global Community</h3>
+                            <p>Connect with learners and teachers from around the world</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>Safe & Secure</h3>
+                            <p>Built-in safety features and community guidelines</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-section">
+                        <h2>Frequently Asked Questions</h2>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <h3>How does SkillSwap work?</h3>
+                                <p>SkillSwap connects people who want to learn new skills with those who can teach them. Simply browse available skills, connect with instructors, and arrange skill exchange sessions.</p>
+                            </div>
+                            <div class="faq-item">
+                                <h3>Is SkillSwap really free?</h3>
+                                <p>Yes! SkillSwap is completely free to use. We believe knowledge should be shared freely.</p>
+                            </div>
+                            <div class="faq-item">
+                                <h3>What skills can I learn or teach?</h3>
+                                <p>Almost any skill! From technology and design to languages, cooking, photography, and more.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <!-- End Main App -->
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>
